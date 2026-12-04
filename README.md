@@ -31,6 +31,7 @@ Funciona só no navegador. Monta a mensagem e abre `https://wa.me/557141410026?t
 
 ## Pendências para a versão definitiva
 
+- **Fotos de atendimento** (`atendimento-1/2.webp`, seção Como funciona): vêm de dois posts do Instagram da Positiva, com título, logo e @ removidos por edição. Originais em `referencia/posts-instagram/`.
 - **Fotos da atendente** (botão de WhatsApp `atendente-wa.webp` e seção Diferenciais `atendente-recepcao.webp`): enviadas pela agência. Confirmar que é alguém da equipe e que autoriza o uso da imagem antes da versão definitiva.
 - **Fotos**: todas são ilustrativas do Unsplash (licença gratuita). Substituir por fotos reais da equipe/escritório quando autorizadas.
 - **Logotipo**: usamos os PNGs originais enviados pela agência (296×63, versão escura e branca). Pedir o arquivo vetorial (SVG/PDF) para ficar nítido em telas de alta resolução.
