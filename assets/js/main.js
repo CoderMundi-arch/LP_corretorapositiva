@@ -608,5 +608,28 @@
       .to('.hero-copy', { y: -70, autoAlpha: .15, ease: 'none' }, 0);
   });
 
+
+  /* Manifesto: pílulas de foto crescem e o símbolo gira */
+  gsap.fromTo('.mani-pic', { scale: .3 }, { scale: 1, ease: 'none', stagger: .2,
+    scrollTrigger: { trigger: '.mani-text', start: 'top 85%', end: 'bottom 50%', scrub: .6 } });
+  mm.add('(min-width: 1100px)', function () {
+    var mt = gsap.timeline({ scrollTrigger: { trigger: '.manifesto', start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    mt.fromTo('.mani-mark', { rotate: -24, y: 80 }, { rotate: 12, y: -40, ease: 'none' }, 0)
+      .fromTo('.mani-mark i:nth-child(1)', { x: 14, y: 14 }, { x: -10, y: -10, ease: 'none' }, 0)
+      .fromTo('.mani-mark i:nth-child(2)', { x: -14, y: 14 }, { x: 10, y: -10, ease: 'none' }, 0)
+      .fromTo('.mani-mark i:nth-child(3)', { x: 14, y: -14 }, { x: -10, y: 10, ease: 'none' }, 0)
+      .fromTo('.mani-mark i:nth-child(4)', { x: -14, y: -14 }, { x: 10, y: 10, ease: 'none' }, 0);
+  });
+
+  /* Como funciona: a foto abre como cortina e a imagem desliza por dentro */
+  gsap.fromTo('.steps-banner', { clipPath: 'inset(0% 7% 0% 7% round 32px)' }, {
+    clipPath: 'inset(0% 0% 0% 0% round 32px)', ease: 'none',
+    scrollTrigger: { trigger: '.steps-banner', start: 'top bottom', end: 'top 35%', scrub: .5 }
+  });
+  gsap.fromTo('.steps-banner img', { yPercent: -8 }, { yPercent: 8, ease: 'none',
+    scrollTrigger: { trigger: '.steps-banner', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.steps-chip', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .9, ease: 'back.out(1.5)',
+    scrollTrigger: { trigger: '.steps-banner', start: 'top 60%', once: true } });
+
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();

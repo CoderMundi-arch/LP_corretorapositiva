@@ -74,6 +74,9 @@ setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500);})(docum
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M6.5 9h0M17.5 9h0"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
@@ -368,7 +371,8 @@ setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500);})(docum
 <section class="manifesto" aria-labelledby="mani-t">
   <div class="wrap">
     <p id="mani-t" class="eyebrow reveal">Nosso jeito de trabalhar</p>
-    <p class="mani-text" data-mani>Proteger quem você ama não precisa ser complicado. A Positiva <em>compara</em>, <em>explica</em> e <em>acompanha</em> cada passo, para você decidir com tranquilidade.</p>
+    <p class="mani-text" data-mani>Proteger <span class="mani-pic" aria-hidden="true"><img src="assets/img/casa-640.webp" alt="" width="640" height="480" loading="lazy"></span> quem você ama não precisa ser complicado. A Positiva <em>compara</em>, <span class="mani-pic" aria-hidden="true"><img src="assets/img/auto-640.webp" alt="" width="640" height="480" loading="lazy"></span> <em>explica</em> e <em>acompanha</em> cada passo, para você decidir com <span class="mani-pic" aria-hidden="true"><img src="assets/img/saude-640.webp" alt="" width="640" height="480" loading="lazy"></span> tranquilidade.</p>
+    <div class="mani-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -401,11 +405,12 @@ setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500);})(docum
       </div>
       <a class="btn btn-primary reveal" href="#cotacao" data-magnetic><span>Começar agora</span><svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
+    <figure class="steps-banner" aria-hidden="true"><img src="assets/img/atendimento.webp" srcset="assets/img/atendimento-900.webp 900w, assets/img/atendimento.webp 1800w" sizes="(min-width: 1024px) 90vw, 100vw" width="1800" height="1013" alt="" loading="lazy"><span class="steps-chip"><span class="chip-ic"><svg class="ic"><use href="#i-shield"/></svg></span><span><strong>Do primeiro contato</strong><small>até depois da apólice emitida</small></span></span></figure>
     <ol class="steps-list">
-      <li class="step"><span class="step-dot" aria-hidden="true"></span><span class="step-n">01</span><h3>Entendemos suas necessidades</h3><p>Uma conversa rápida sobre o que você quer proteger, sua rotina e seu orçamento.</p></li>
-      <li class="step"><span class="step-dot" aria-hidden="true"></span><span class="step-n">02</span><h3>Identificamos as soluções</h3><p>Analisamos o seu perfil e selecionamos as coberturas e seguradoras mais adequadas.</p></li>
-      <li class="step"><span class="step-dot" aria-hidden="true"></span><span class="step-n">03</span><h3>Apresentamos as opções</h3><p>Você recebe as alternativas lado a lado, com cada cobertura explicada sem letra miúda.</p></li>
-      <li class="step"><span class="step-dot" aria-hidden="true"></span><span class="step-n">04</span><h3>Acompanhamos a contratação</h3><p>Cuidamos da documentação com você e seguimos por perto depois que a apólice é emitida.</p></li>
+      <li class="step"><span class="step-dot" aria-hidden="true"></span><div class="step-card"><span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></span><span class="step-n">01</span><h3>Entendemos suas necessidades</h3><p>Uma conversa rápida sobre o que você quer proteger, sua rotina e seu orçamento.</p></div></li>
+      <li class="step"><span class="step-dot" aria-hidden="true"></span><div class="step-card"><span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span><span class="step-n">02</span><h3>Identificamos as soluções</h3><p>Analisamos o seu perfil e selecionamos as coberturas e seguradoras mais adequadas.</p></div></li>
+      <li class="step"><span class="step-dot" aria-hidden="true"></span><div class="step-card"><span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-compare"/></svg></span><span class="step-n">03</span><h3>Apresentamos as opções</h3><p>Você recebe as alternativas lado a lado, com cada cobertura explicada sem letra miúda.</p></div></li>
+      <li class="step"><span class="step-dot" aria-hidden="true"></span><div class="step-card"><span class="step-ic" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span><span class="step-n">04</span><h3>Acompanhamos a contratação</h3><p>Cuidamos da documentação com você e seguimos por perto depois que a apólice é emitida.</p></div></li>
     </ol>
   </div>
 </section>
@@ -417,7 +422,10 @@ setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500);})(docum
       <p class="eyebrow reveal">Perguntas frequentes</p>
       <h2 id="faq-t" class="h2" data-split>Ficou com alguma <em>dúvida</em>?</h2>
       <p class="lead reveal">Reunimos as perguntas mais comuns. Se a sua não estiver aqui, fale direto com um corretor.</p>
-      <a class="link-cta reveal" href="https://wa.me/557141410026?text=Ol%C3%A1%2C%20Positiva!%20Tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Perguntar no WhatsApp <svg class="ic"><use href="#i-arrow-ur"/></svg></a>
+      <div class="faq-card reveal">
+        <div class="faq-card-top"><span class="faq-card-av"><img src="assets/img/atendente-wa.webp" alt="" width="192" height="192" loading="lazy"><i aria-hidden="true"></i></span><span><strong>Fale com a nossa equipe</strong><small>WhatsApp · seg. a sex., 8h às 17h</small></span></div>
+        <a class="btn btn-mint btn-block" href="https://wa.me/557141410026?text=Ol%C3%A1%2C%20Positiva!%20Tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span>Perguntar no WhatsApp</span></a>
+      </div>
     </div>
     <div class="faq-list">
       <details class="qa" open>
