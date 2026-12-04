@@ -285,6 +285,31 @@
     new IntersectionObserver(function (e) { finalIn = e[0].isIntersecting; upd(); }, { threshold: 0.2 }).observe(finalSec);
   }
 
+  /* ---------- Vídeos (reels): prévia muda só quando visível ---------- */
+  var reelVids = $$('.reel__media video');
+  var reelOn = [];
+  var playReel = function (v) {
+    if (reduce || document.hidden) return;
+    var dlg = document.getElementById('vshort');
+    if (dlg && dlg.open) return;
+    if (!v.src) v.src = v.getAttribute('data-src');
+    var pr = v.play();
+    if (pr && pr.then) pr.then(function () { v.classList.add('is-playing'); }).catch(function () {});
+  };
+  var pauseReels = function () { reelVids.forEach(function (v) { if (!v.paused) v.pause(); }); };
+  var playReels = function () { reelOn.forEach(playReel); };
+  if (reelVids.length && 'IntersectionObserver' in window && !reduce) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) { if (reelOn.indexOf(v) < 0) reelOn.push(v); playReel(v); }
+        else { reelOn = reelOn.filter(function (x) { return x !== v; }); if (!v.paused) v.pause(); }
+      });
+    }, { threshold: .35 });
+    reelVids.forEach(function (v) { rio.observe(v); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? pauseReels() : playReels(); });
+  }
+
   /* ---------- Vídeo flutuante (estilo Stories) ---------- */
   var bubble = document.getElementById('vbubble');
   var vs = document.getElementById('vshort');
@@ -339,15 +364,25 @@
       var pr = vid.play();
       if (pr && pr.catch) pr.catch(function () { setMuted(true); vid.play().catch(function () { setPaused(true); }); });
     };
-    var openShort = function () {
-      if (!vid.src) vid.src = vid.getAttribute('data-src');
-      stopPreview();
+    var defSrc = vid.getAttribute('data-src'), defPoster = vid.getAttribute('poster'), defLabel = vs.getAttribute('aria-label');
+    var openShort = function (src, poster, label) {
+      src = typeof src === 'string' ? src : defSrc;
+      if (vid.getAttribute('src') !== src) {
+        vid.setAttribute('poster', poster || defPoster);
+        vid.src = src;
+        vfill.style.width = '0%';
+      }
+      vs.setAttribute('aria-label', label || defLabel);
+      stopPreview(); pauseReels();
       vs.showModal();
       if (lenis) lenis.stop();
       try { vid.currentTime = 0; } catch (err) {}
       setMuted(false); setPaused(false); playVid();
     };
-    $('.vbubble__open', bubble).addEventListener('click', openShort);
+    $('.vbubble__open', bubble).addEventListener('click', function () { openShort(); });
+    $$('.reel__btn').forEach(function (b) {
+      b.addEventListener('click', function () { openShort(b.getAttribute('data-video'), b.getAttribute('data-poster'), b.getAttribute('data-label')); });
+    });
     $('.vbubble__dismiss', bubble).addEventListener('click', function () {
       bubble.classList.add('is-dismissed'); stopPreview();
       try { sessionStorage.setItem('positiva-vbubble', '0'); } catch (err) {}
@@ -386,7 +421,7 @@
     });
     $$('button[data-close]', vs).forEach(function (b) { b.addEventListener('click', function () { vs.close(); }); });
     vs.addEventListener('click', function (e) { if (e.target === vs) vs.close(); });
-    vs.addEventListener('close', function () { vid.pause(); if (lenis) lenis.start(); startPreview(); });
+    vs.addEventListener('close', function () { vid.pause(); if (lenis) lenis.start(); startPreview(); playReels(); });
 
     $('.vshort__share', vs).addEventListener('click', function () {
       var url = location.href.split('#')[0];

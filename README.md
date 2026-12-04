@@ -19,9 +19,11 @@ assets/video/       vídeo da loja (MP4 720×1280), prévia 240×240, pôster e 
 
 ## Seções
 
-Header fixo · Hero (foto em mosaico de 4 quadrantes, inspirado no símbolo da marca) · Seguradoras parceiras (faixa com pausa) · Soluções (lista interativa + foto; trilho deslizável no celular) · Assistente de cotação (5 etapas → mensagem pronta no WhatsApp) · Diferenciais · Sobre · Como funciona · FAQ · CTA final/contato · Rodapé.
+Header fixo · Hero (foto em mosaico de 4 quadrantes, inspirado no símbolo da marca) · Seguradoras parceiras (faixa com pausa) · Soluções (lista interativa + foto; trilho deslizável no celular) · Assistente de cotação (5 etapas → mensagem pronta no WhatsApp) · Diferenciais · Sobre · Como funciona · Vídeos (4 reels) · FAQ · CTA final/contato · Rodapé.
 
 **Vídeo flutuante** (mesmo padrão do site WV Tintas): bolha no canto inferior esquerdo com prévia muda em loop, que aparece depois do hero; ao tocar, abre um player em estilo Stories (som, pausa, barra de progresso, WhatsApp, compartilhar e "Solicitar cotação"). O visitante pode dispensar a bolha (vale até fechar a aba). O vídeo é do Instagram da Positiva e mostra o caminho até a loja física.
+
+**Seção de vídeos** (`#videos`): 4 vídeos do Instagram da Positiva (saúde, plano empresarial, carro reserva, profissional liberal) em cards verticais com prévia muda só quando visíveis; ao tocar, abrem no mesmo player Stories. Originais em `referencia/video/reel-*-original.mp4`; títulos dos cards resumem o tema de cada vídeo e devem ser validados pelo cliente.
 
 A seção de depoimentos foi omitida: não há avaliações públicas verificáveis.
 
