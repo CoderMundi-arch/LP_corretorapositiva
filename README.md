@@ -33,7 +33,7 @@ Funciona só no navegador. Monta a mensagem e abre `https://wa.me/557141410026?t
 
 - **Fotos da atendente** (botão de WhatsApp `atendente-wa.webp` e seção Diferenciais `atendente-recepcao.webp`): enviadas pela agência. Confirmar que é alguém da equipe e que autoriza o uso da imagem antes da versão definitiva.
 - **Fotos**: todas são ilustrativas do Unsplash (licença gratuita). Substituir por fotos reais da equipe/escritório quando autorizadas.
-- **Logotipo**: o símbolo foi redesenhado em SVG a partir do logo do site atual (que só existe em PNG de 296×63). Pedir o arquivo vetorial original à cliente.
+- **Logotipo**: usamos os PNGs originais enviados pela agência (296×63, versão escura e branca). Pedir o arquivo vetorial (SVG/PDF) para ficar nítido em telas de alta resolução.
 - **WhatsApp**: o site atual usa um link curto (`api.whatsapp.com/message/...`). Usamos `wa.me/557141410026`; confirmar se o número (71) 4141-0026 é WhatsApp Business.
 - **CNPJ, registro SUSEP e endereço**: não constam nas fontes oficiais. O vídeo confirma que existe loja física, mas o endereço não aparece por escrito; incluir no rodapé após confirmação.
 - **Instagram**: não foi possível ler o perfil sem login; validar identidade e fotos por lá.

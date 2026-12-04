@@ -83,30 +83,12 @@ setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500);})(docum
     <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
     <symbol id="i-playf" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 5.5V9C6.5 9.5 3.5 14 3 19c2-3 5-4.5 10-4.5V18l8-6.25L13 5.5Z"/></symbol>
-    <symbol id="logo-mark" viewBox="0 0 64 64">
-      <rect x="0" y="0" width="30.5" height="30.5" rx="9" fill="#116211"/>
-      <rect x="33.5" y="0" width="30.5" height="30.5" rx="9" fill="#116211"/>
-      <rect x="0" y="33.5" width="30.5" height="30.5" rx="9" fill="#116211"/>
-      <rect x="33.5" y="33.5" width="30.5" height="30.5" rx="9" fill="#116211"/>
-      <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8.5 16 15.2 10.5 22 16v6.5h-4.6v-4h-4.4v4H8.5z"/>
-        <path d="M39.5 19.5 41 15.6c.3-.8 1-1.3 1.8-1.3h7.4c.8 0 1.5.5 1.8 1.3l1.5 3.9v3.5H39.5z"/>
-        <path d="M15.2 44.6a2.6 2.6 0 1 1 0 .1M10 54.5c0-3 2.3-5 5.2-5s5.2 2 5.2 5M21.6 47.5a2 2 0 1 1 0 .1M8.8 47.5a2 2 0 1 1 0 .1"/>
-        <path d="M42.5 41.5h5.8l3.2 3.2v10.8h-9z"/><path d="M45 48h4M45 51.5h4"/>
-      </g>
-    </symbol>
   </defs>
 </svg>
 
 <header class="hdr" id="topo">
   <div class="wrap hdr-in">
-    <a class="logo" href="#inicio" aria-label="Positiva Corretora de Seguros — início">
-      <svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
-      <span class="logo-txt" aria-hidden="true">
-        <span class="logo-word">POSITIV<span class="logo-a">A<svg viewBox="0 0 40 30"><path d="M4 16 15 26 37 3"/></svg></span></span>
-        <span class="logo-sub">Corretora de seguros</span>
-      </span>
-    </a>
+    <a class="logo" href="#inicio" aria-label="Positiva Corretora de Seguros, voltar ao início"><img class="logo-img" src="assets/img/logo-positiva.png" width="296" height="63" alt="Positiva Corretora de Seguros"></a>
     <nav class="nav" id="menu" aria-label="Principal">
       <ul>
         <li><a href="#inicio">Início</a></li>
@@ -482,13 +464,7 @@ setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500);})(docum
   <div class="wrap">
     <div class="ftr-top">
       <div class="ftr-brand">
-        <a class="logo logo-light" href="#inicio" aria-label="Positiva Corretora de Seguros — voltar ao início">
-          <svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
-          <span class="logo-txt" aria-hidden="true">
-            <span class="logo-word">POSITIV<span class="logo-a">A<svg viewBox="0 0 40 30"><path d="M4 16 15 26 37 3"/></svg></span></span>
-            <span class="logo-sub">Corretora de seguros</span>
-          </span>
-        </a>
+        <a class="logo logo-light" href="#inicio" aria-label="Positiva Corretora de Seguros, voltar ao início"><img class="logo-img" src="assets/img/logo-positiva-branca.png" width="296" height="63" alt="Positiva Corretora de Seguros" loading="lazy"></a>
         <p>Desde 2013, soluções em seguros, saúde, consórcios e financiamentos para pessoas e empresas, com atendimento humanizado em todo o Brasil.</p>
         <a class="ftr-ig" href="https://www.instagram.com/positivacorretora/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg>@positivacorretora</a>
       </div>
@@ -541,7 +517,6 @@ setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500);})(docum
     <span class="vbubble__circle" aria-hidden="true">
       <img src="assets/video/positiva-loja-thumb.webp" width="240" height="240" alt="" decoding="async">
       <video muted loop playsinline preload="none" data-src="assets/video/positiva-loja-preview.mp4"></video>
-      <span class="vbubble__play"><svg class="ic"><use href="#i-playf"/></svg></span>
     </span>
     <span class="vbubble__label">Visite a Positiva Corretora</span>
   </button>
@@ -561,7 +536,7 @@ setTimeout(function(){if(!window.gsap)d.classList.remove('anim')},2500);})(docum
       <button class="vshort__act vshort__share" type="button" aria-label="Compartilhar o site"><svg class="ic"><use href="#i-share"/></svg></button>
     </div>
     <div class="vshort__foot">
-      <span class="vshort__brand"><svg aria-hidden="true"><use href="#logo-mark"/></svg>Positiva</span>
+      <span class="vshort__brand"><img src="assets/img/logo-positiva-branca.png" width="296" height="63" alt="Positiva Corretora de Seguros" loading="lazy"></span>
       <a class="vshort__cta" href="#cotacao" data-close>Solicitar cotação <svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="vshort__bar" role="slider" tabindex="0" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
