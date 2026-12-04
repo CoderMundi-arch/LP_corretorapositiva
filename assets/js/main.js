@@ -537,5 +537,76 @@
     gsap.fromTo('.final-bg img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   });
 
+
+  /* =================== Camada premium de rolagem =================== */
+
+  /* Barra de progresso da página */
+  gsap.to('.scroll-prog span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+  /* Faixa de seguradoras acelera e inverte com a rolagem */
+  var mAnim = track && track.getAnimations ? track.getAnimations()[0] : null;
+  if (mAnim) {
+    var mRate = { v: 1 };
+    var applyRate = function () { mAnim.playbackRate = mRate.v; };
+    ScrollTrigger.create({
+      start: 0, end: 'max',
+      onUpdate: function (self) {
+        var boost = Math.min(Math.abs(self.getVelocity()) / 450, 4);
+        gsap.to(mRate, { v: self.direction * (1 + boost), duration: .25, overwrite: true, onUpdate: applyRate,
+          onComplete: function () { gsap.to(mRate, { v: 1, duration: 1.4, ease: 'power2.out', onUpdate: applyRate }); } });
+      }
+    });
+  }
+
+  /* Manifesto: palavras acendem conforme a rolagem */
+  $$('[data-mani]').forEach(function (el) {
+    var words = [];
+    var walk = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'mw'; w.textContent = part;
+            frag.appendChild(w); words.push(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(el);
+    gsap.to(words, { opacity: 1, ease: 'none', stagger: .12,
+      scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: .6 } });
+  });
+
+  /* Diferenciais: o item em foco acende */
+  $$('.diffs-list li').forEach(function (li) {
+    ScrollTrigger.create({
+      trigger: li, start: 'top 62%', end: 'bottom 62%',
+      onToggle: function (self) { li.classList.toggle('is-active', self.isActive); },
+      onLeave: function () { li.classList.add('is-done'); },
+      onEnterBack: function () { li.classList.remove('is-done'); }
+    });
+  });
+
+  /* Sobre: a foto se revela como cortina */
+  gsap.fromTo('.about-fig', { clipPath: 'inset(100% 0% 0% 0% round 32px)' }, {
+    clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.5, ease: 'expo.inOut',
+    scrollTrigger: { trigger: '.about-fig', start: 'top 82%', once: true }
+  });
+
+  /* Hero: os quadrantes se afastam e os selos sobem em velocidades diferentes */
+  mm.add('(min-width: 1024px)', function () {
+    var ht = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5 } });
+    ht.to('.q1', { x: -22, y: -22, rotate: -1.5, ease: 'none' }, 0)
+      .to('.q2', { x: 22, y: -22, rotate: 1.5, ease: 'none' }, 0)
+      .to('.q3', { x: -22, y: 22, rotate: 1.5, ease: 'none' }, 0)
+      .to('.q4', { x: 22, y: 22, rotate: -1.5, ease: 'none' }, 0)
+      .to('.chip-a', { y: -90, ease: 'none' }, 0)
+      .to('.chip-b', { y: -170, ease: 'none' }, 0)
+      .to('.hero-copy', { y: -70, autoAlpha: .15, ease: 'none' }, 0);
+  });
+
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();

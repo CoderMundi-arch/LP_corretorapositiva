@@ -425,6 +425,35 @@ dialog{padding:0;border:0;background:transparent;max-width:none;max-height:none;
   .vshort[open] .vshort__box{animation:none}
 }
 
+/* ===== Camada premium de rolagem ===== */
+.scroll-prog{position:fixed;inset:0 0 auto;height:3px;z-index:60;pointer-events:none}
+.scroll-prog span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--mint));transform:scaleX(0);transform-origin:0 50%}
+html:not(.anim) .scroll-prog{display:none}
+
+.anim .eyebrow:is(.reveal,.hero-in)::before{transform:scaleX(0);transform-origin:0 50%;transition:transform .9s .15s var(--ease)}
+.anim .eyebrow:is(.reveal,.hero-in).is-in::before{transform:none}
+
+.manifesto{background:var(--paper);padding:0 0 var(--pad-y)}
+.manifesto .wrap{border-top:1px solid var(--line);padding-top:clamp(64px,8vw,128px)}
+.manifesto .eyebrow{margin-bottom:clamp(22px,2.4vw,34px)}
+.mani-text{margin:0;max-width:21ch;font:600 clamp(32px,4.9vw,74px)/1.08 var(--display);letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+.mani-text em{font:400 1.08em/1 var(--serif);font-style:italic;letter-spacing:-.01em;color:var(--green)}
+.anim .mani-text .mw{opacity:.13}
+
+.diffs-list li{position:relative}
+.diffs-list li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--green),var(--mint));transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease)}
+.diffs-list li.is-active::after,.diffs-list li.is-done::after{transform:none}
+.diffs-list .d-n{display:inline-block;transition:color .5s,transform .7s var(--ease)}
+.anim .diffs-list .d-n{color:rgba(17,98,17,.26)}
+.anim .diffs-list li.is-active .d-n{color:var(--green);transform:translateX(6px)}
+.anim .diffs-list li.is-done .d-n{color:rgba(17,98,17,.55)}
+
+@media (min-width:1024px) and (min-height:760px){
+  main{position:relative;z-index:1;background:linear-gradient(var(--paper) calc(100% - 80px),transparent 0)}
+  .final{border-radius:0 0 44px 44px}
+  .ftr{position:sticky;bottom:0;z-index:0}
+}
+
 /* Animações (só com .anim) */
 .anim .reveal{opacity:0;transform:translateY(32px);filter:blur(6px)}
 .anim .reveal.is-in{opacity:1;transform:none;filter:none}
